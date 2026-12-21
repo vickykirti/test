@@ -28,16 +28,12 @@ npm install
 npx playwright install
 ```
 
-Create `.env`: I am aware that this is not to be exposed but the source itself is a dummy demo website.
+Create .env file (Note to Interviewer/Whomever: I am aware that this should not be exposed, as the source itself is a dummy demo website.)
 ```bash
 BASE_URL=https://www.saucedemo.com
 STANDARD_USER=standard_user
 LOCKED_USER=locked_out_user
 TEST_PASSWORD=secret_sauce
-```
-
-```bash
-cp .env.example .env
 ```
 
 ## Run tests
