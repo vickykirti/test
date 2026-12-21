@@ -11,7 +11,7 @@ export default defineConfig({
   timeout: 30_000,
   reporter: [
     ["list"],
-    ["html", { outputFolder: "playwright-report", open: "never" }],
+    ["html", { outputFolder: "playwright-api-report", open: "never" }],
   ],
   use: { trace: "retain-on-failure" },
   projects: [{ name: "api", testMatch: "**/*.spec.ts" }],
