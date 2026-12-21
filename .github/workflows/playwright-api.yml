@@ -1,0 +1,39 @@
+name: API Automation Tests
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "playwright/api-automation-playwright-framework/**"
+      - ".github/workflows/playwright-api.yml"
+  pull_request:
+    branches: [main, master]
+    paths:
+      - "playwright/api-automation-playwright-framework/**"
+      - ".github/workflows/playwright-api.yml"
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: playwright/api-automation-playwright-framework
+
+jobs:
+  api-tests:
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: playwright/ecommerce-playwright-framework/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:api
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: playwright-api-report
+          path: playwright/api-automation-playwright-framework/playwright-api-report/
+          retention-days: 14
