@@ -1,6 +1,6 @@
 # E-commerce UI Automation Framework
 
-A portfolio-ready browser automation framework built with **Playwright + TypeScript**. It demonstrates Page Object Model, custom fixtures, reusable test data, cross-browser execution, trace/video/screenshot capture, tagging, HTML reporting, and GitHub Actions CI.
+A browser automation framework built with **Playwright + TypeScript**. It demonstrates Page Object Model, custom fixtures, reusable test data, cross-browser execution, trace/video/screenshot capture, tagging, HTML reporting, and GitHub Actions CI.
 
 ## Architecture
 
@@ -29,10 +29,12 @@ npx playwright install
 ```
 
 Create `.env`: I am aware that this is not to be exposed but the source itself is a dummy demo website.
+```bash
 BASE_URL=https://www.saucedemo.com
 STANDARD_USER=standard_user
 LOCKED_USER=locked_out_user
 TEST_PASSWORD=secret_sauce
+```
 
 ```bash
 cp .env.example .env
