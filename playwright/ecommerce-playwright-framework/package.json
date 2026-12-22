@@ -2,7 +2,6 @@
   "name": "ecommerce-playwright-framework",
   "version": "1.0.0",
   "private": true,
-  "description": "Portfolio-ready e-commerce UI automation framework using Playwright and TypeScript",
   "scripts": {
     "test": "playwright test",
     "test:headed": "playwright test --headed",
